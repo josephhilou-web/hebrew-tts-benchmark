@@ -15,3 +15,4 @@ torchaudio
 safetensors
 f5-tts==1.1.22
 vocos==0.1.0
+voxcpm==2.0.3

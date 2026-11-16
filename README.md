@@ -21,12 +21,14 @@ Offline Hebrew text-to-speech: a benchmark of 12 engines on hard Hebrew text, a 
 
 | מנוע | רץ מקומית | דיוק | משפט קצר | RTF | רישיון |
 |---|---|---|---|---|---|
+| **VoxCPM2** + מנרמל 🆕 | ✅ | **95** | 1.4 שנ׳ | 0.72 (Apple GPU) | **Apache-2.0, מסחרי** |
 | **Kokoro עברית** + מנרמל | ✅ | **95** | 0.67 שנ׳ | 0.25 (CPU) | לא מסחרי |
 | **F5-TTS עברית v2** + מנרמל | ✅ | **95** | ~20 שנ׳ | ~4.5 (Apple GPU) | Apache-2.0* |
 | Phonikud + Piper · מיכאל + מנרמל | ✅ | 92 | 0.15 שנ׳ | 0.045 | לא מסחרי |
 | Phonikud + Piper · ברירת מחדל + מנרמל | ✅ | 91 | 0.14 שנ׳ | 0.043 | לא מסחרי |
 | Phonikud + Piper · שאול + מנרמל | ✅ | 89 | 0.11 שנ׳ | 0.054 | לא מסחרי |
 | macOS Carmit | ✅ | 85 | 1.8 שנ׳ | 0.078 | macOS בלבד |
+| OmniVoice + מנרמל 🆕 | ✅ | 72 | 2.6 שנ׳ | 0.31 | CC-BY-NC |
 | Meta MMS-TTS + מנרמל | ✅ | 79 | 0.44 שנ׳ | 0.12 | CC-BY-NC 4.0 |
 | Phonikud + Piper · מיכאל, **בלי** מנרמל | ✅ | 77 | 0.14 שנ׳ | 0.037 | לא מסחרי |
 | Chatterbox Multilingual (3 טקסטים) | ✅ | 23 | 19 שנ׳ | ~8 | MIT |
@@ -36,7 +38,8 @@ Offline Hebrew text-to-speech: a benchmark of 12 engines on hard Hebrew text, a 
 
 \* F5-TTS Hebrew מסומן Apache-2.0, אבל אומן בין השאר על SASPEECH, שהוא לא מסחרי. לבדוק לפני שימוש מסחרי.
 
-**מסקנות:**
+**מסקנות** (עודכן בנובמבר 2026):
+- **VoxCPM2** (חדש) מדויק כמו הטובים ביותר, **וזה המודל המדויק היחיד ברשימה עם רישיון מסחרי מפורש.** הוא משכפל קול מהקלטה ומהיר מזמן אמת כבר על Mac. ל־H100 זו כנראה הבחירה הטובה ביותר.
 - **Kokoro עברית** נותן את האיזון הכי טוב בין איכות למהירות, על מעבד רגיל.
 - **F5-TTS** מדויק באותה מידה ומשכפל כל קול מהקלטה של 10 שניות, אבל צריך GPU של NVIDIA כדי להיות מהיר.
 - **המנרמל העברי** מעלה את הדיוק של Phonikud מ־77 ל־92.
@@ -55,9 +58,11 @@ Offline Hebrew text-to-speech: a benchmark of 12 engines on hard Hebrew text, a 
 ### רצים מקומית
 | מודל | קישור | מתאים ל־ | על H100 |
 |---|---|---|---|
+| **VoxCPM2** 🆕 | https://huggingface.co/openbmb/VoxCPM2 · https://github.com/OpenBMB/VoxCPM | איכות גבוהה ורישיון מסחרי, שכפול קול, 30 שפות כולל עברית. קורא עברית בלי ניקוד, בעצמו | ✅✅ **מתאים מאוד ל־H100.** על Mac רץ מהר מזמן אמת, על GPU מהיר בהרבה |
 | **Kokoro Hebrew** (ONNX) | https://huggingface.co/thewh1teagle/kokoro-hebrew-nc · מקור: https://huggingface.co/avris/kokoro-hebrew-saspeech | דיבור בזמן אמת: מוקד, IVR, עוזר קולי. איזון הכי טוב בין איכות למהירות | ✅ רץ על ה־GPU (עם `onnxruntime-gpu`). רץ טוב גם על CPU, כך שה־GPU לא חובה |
 | **F5-TTS Hebrew v2** | https://huggingface.co/Yzamari/f5tts-hebrew-v2 · בסיס: https://github.com/SWivid/F5-TTS · vocoder: https://huggingface.co/charactr/vocos-mel-24khz | איכות גבוהה וקול משלכם (שכפול מהקלטה של 10 שניות): הודעות מוקלטות, תוכן | ✅✅ **הכי מתאים ל־H100.** צריך GPU של NVIDIA, על CPU ועל Mac הוא איטי מאוד |
 | Phonikud + Piper (שאול, מיכאל, ברירת מחדל) | https://huggingface.co/Phonikud/phonikud-tts-checkpoints · ניקוד: https://github.com/thewh1teagle/phonikud · https://huggingface.co/Phonikud/phonikud-onnx | מהירות מקסימלית, חומרה חלשה, גיבוי | ✅ רץ, אבל לא צריך GPU |
+| OmniVoice 🆕 | https://huggingface.co/k2-fsa/OmniVoice · https://github.com/k2-fsa/OmniVoice | לא מומלץ לעברית: מהיר, אבל משבש מילים רבות | אפשרי, לא מומלץ |
 | Meta MMS-TTS Hebrew | https://huggingface.co/facebook/mms-tts-heb | לא מומלץ: הכי הרבה שגיאות | אפשרי, לא מומלץ |
 | Chatterbox Multilingual | https://github.com/resemble-ai/chatterbox · https://huggingface.co/ResembleAI/chatterbox | לא מומלץ לעברית: הדיבור כמעט לא מובן | ירוץ מהר יותר, אבל העברית לא תשתפר |
 | macOS Carmit | הקול המובנה של macOS (`say -v Carmit`) | בדיקות מהירות על Mac | ❌ רק macOS |
@@ -70,6 +75,8 @@ Offline Hebrew text-to-speech: a benchmark of 12 engines on hard Hebrew text, a 
 ### מקומיים שנמצאו אבל לא נבדקו (מתאימים ל־GPU)
 | מודל | קישור | הערות |
 |---|---|---|
+| ZONOS3-Mini 🆕 (Zyphra, נובמבר 2026) | https://huggingface.co/Zyphra/ZONOS3-Mini · https://github.com/Zyphra/ZONOS3-Mini | 43 שפות כולל עברית, **Apache-2.0**. רץ דרך שרת משלו (CUDA ל־NVIDIA, MLX ל־Mac). עוד לא נבדק כאן |
+| Meorav 🆕 (Hebrish, נובמבר 2026) | https://huggingface.co/Hebrish/Meorav · https://huggingface.co/Hebrish/Meorav-Daniel | מודלים עבריים על בסיס OmniVoice ו־Qwen3-TTS. רישיון CC-BY-NC, וההורדה דורשת התחברות ל־Hugging Face |
 | Zonos-Hebrew | https://huggingface.co/notmax123/Zonos-Hebrew | דורש GPU של NVIDIA, ולכן מתאים ל־H100. רישיון CC-BY-NC |
 | HebTTS (הטכניון) | https://github.com/slp-rl/HebTTS | מודל מחקר, עובד בלי ניקוד, דורש GPU |
 | Orpheus Hebrew 3B | https://huggingface.co/Trojanssafsdg/hebrewTTS-orpheus3b | מבוסס מודל שפה, דורש GPU |
@@ -80,6 +87,7 @@ Offline Hebrew text-to-speech: a benchmark of 12 engines on hard Hebrew text, a 
 
 | | דיוק | משפט קצר | רץ בלי אינטרנט |
 |---|---|---|---|
+| **VoxCPM2** (מקומי) 🆕 | **95** | 1.4 שנ׳ (Mac) | ✅ |
 | **Kokoro עברית** (מקומי) | **95** | 0.67 שנ׳ (CPU של Mac) | ✅ |
 | **F5-TTS עברית** (מקומי) | **95** | ~20 שנ׳ (Mac), מהיר בהרבה על GPU | ✅ |
 | Google Translate TTS (ענן) | 94 | 0.56 שנ׳ | ❌ |
@@ -102,10 +110,11 @@ Offline Hebrew text-to-speech: a benchmark of 12 engines on hard Hebrew text, a 
 
 ## מה מתאים לשרת H100 בלי אינטרנט
 
-1. **F5-TTS עברית:** האיכות הכי גבוהה, ואפשר לשכפל קול שבבעלות הארגון. כאן ה־H100 נותן את היתרון הכי גדול.
-2. **Kokoro עברית:** הכי פשוט ומהיר. ירוץ על ה־GPU, אבל לא באמת צריך אותו.
-3. **Cartesia Sonic** בהתקנה מקומית: חלופה מסחרית שה־H100 עומד בדרישות שלה. לא נבדק.
-4. **אימון קול משלכם:** אימון Kokoro או F5 על הקלטות שבבעלות הארגון. ה־H100 מספיק לזה, וזו הדרך הנקייה ביותר מבחינת רישיון.
+1. **VoxCPM2** 🆕: דיוק 95, **רישיון מסחרי**, שכפול קול. ההמלצה הראשונה ל־H100.
+2. **F5-TTS עברית:** אותה רמת דיוק ושכפול קול, אבל הרישיון בעייתי בגלל נתוני האימון.
+3. **Kokoro עברית:** הכי פשוט ומהיר. ירוץ על ה־GPU, אבל לא באמת צריך אותו.
+4. **ZONOS3-Mini** (Apache-2.0, חדש) ו־**Cartesia Sonic** בהתקנה מקומית: חלופות מסחריות שה־H100 עומד בדרישות שלהן. עוד לא נבדקו.
+5. **אימון קול משלכם:** אימון Kokoro או F5 על הקלטות שבבעלות הארגון. ה־H100 מספיק לזה, וזו הדרך הנקייה ביותר מבחינת רישיון.
 
 איך מכינים את השרת: [SETUP_HE.md](SETUP_HE.md).
 
@@ -113,7 +122,7 @@ Offline Hebrew text-to-speech: a benchmark of 12 engines on hard Hebrew text, a 
 
 ```bash
 uv venv --python 3.12 .venv
-VIRTUAL_ENV=.venv uv pip install -r requirements-studio.txt   # להוספת F5: requirements-f5.txt
+VIRTUAL_ENV=.venv uv pip install -r requirements-studio.txt   # להוספת F5 ו־VoxCPM2: requirements-f5.txt
 bash scripts/download_models.sh                               # Kokoro, Phonikud, קולות Piper (להוספת F5: --f5)
 .venv/bin/python scripts/app.py                               # http://localhost:8800
 ```

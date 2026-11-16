@@ -57,7 +57,24 @@ def _f5(vtext, speed):
     return f5_engine.synth(vtext, speed=speed, vocalized=True)
 
 
+def _voxcpm2(vtext, speed):
+    """VoxCPM2 reads unvocalized Hebrew itself, so nikud marks are stripped before synthesis."""
+    import json, re
+    from voxcpm import VoxCPM
+    if "vox" not in _c:
+        local = MODELS / "voxcpm2"
+        _c["vox"] = VoxCPM.from_pretrained(str(local) if local.exists() else "openbmb/VoxCPM2", load_denoiser=False)
+    meta = json.loads((MODELS / "f5he/ref/ref.json").read_text())
+    ref_wav, ref_text = str(MODELS / "f5he/ref/ref_57.wav"), meta[1]["text"] + " " + meta[2]["text"]
+    plain = re.sub(r"[\u0591-\u05C7]", "", vtext)
+    m = _c["vox"]
+    wav = m.generate(text=plain, reference_wav_path=ref_wav, prompt_wav_path=ref_wav, prompt_text=ref_text,
+                     cfg_value=2.0, inference_timesteps=10)
+    return np.asarray(wav, dtype=np.float32), m.tts_model.sample_rate
+
+
 ENGINES = {
+    "voxcpm2": dict(name="VoxCPM2", note="חדש, רישיון מסחרי, משכפל קול", run=_voxcpm2),
     "kokoro_he": dict(name="Kokoro עברית", note="מהיר, קול שאול", run=_kokoro),
     "f5_he": dict(name="F5-TTS עברית", note="איכותי, איטי, משכפל קול", run=_f5),
     "phonikud_shaul": dict(name="Phonikud · שאול", note="הכי מהיר", run=_piper("shaul.onnx")),

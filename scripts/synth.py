@@ -120,7 +120,40 @@ def f5_he(text, dst):
     sf.write(dst, wav, sr)
 
 
+def _ref():
+    """Hebrew reference voice (SASPEECH studio clip) shared by the voice-cloning engines."""
+    meta = json.loads((MODELS / "f5he/ref/ref.json").read_text())
+    return str(MODELS / "f5he/ref/ref_57.wav"), meta[1]["text"] + " " + meta[2]["text"]
+
+
+_vox = {}
+def voxcpm2(text, dst):
+    from voxcpm import VoxCPM
+    if not _vox:
+        local = MODELS / "voxcpm2"
+        _vox["m"] = VoxCPM.from_pretrained(str(local) if local.exists() else "openbmb/VoxCPM2", load_denoiser=False)
+    ref_wav, ref_text = _ref()
+    wav = _vox["m"].generate(text=text, reference_wav_path=ref_wav, prompt_wav_path=ref_wav,
+                             prompt_text=ref_text, cfg_value=2.0, inference_timesteps=10)
+    sf.write(dst, wav, _vox["m"].tts_model.sample_rate)
+
+
+_omni = {}
+def omnivoice(text, dst):
+    import torch
+    from omnivoice import OmniVoice
+    if not _omni:
+        dev = "mps" if torch.backends.mps.is_available() else "cpu"
+        _omni["m"] = OmniVoice.from_pretrained("k2-fsa/OmniVoice", device_map=dev,
+                                               dtype=torch.float16 if dev == "mps" else torch.float32)
+    ref_wav, ref_text = _ref()
+    audio = _omni["m"].generate(text=text, ref_audio=ref_wav, ref_text=ref_text)
+    sf.write(dst, audio[0], 24000)
+
+
 ENGINES = {
+    "voxcpm2": voxcpm2,
+    "omnivoice": omnivoice,
     "kokoro_he": kokoro_he,
     "f5_he": f5_he,
     "mac_carmit": mac_say,
@@ -140,7 +173,8 @@ def with_normalizer(fn):
     return lambda text, dst: fn(normalize(text), dst)
 
 
-for _k in ["phonikud_default", "phonikud_shaul", "phonikud_michael", "mms_heb", "kokoro_he", "f5_he"]:
+for _k in ["phonikud_default", "phonikud_shaul", "phonikud_michael", "mms_heb", "kokoro_he", "f5_he",
+           "voxcpm2", "omnivoice"]:
     ENGINES[_k + "_norm"] = with_normalizer(ENGINES[_k])
 
 

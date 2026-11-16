@@ -22,8 +22,8 @@ for d in (TMP, SAVED):
 app = Flask(__name__, static_folder=str(ROOT / "web"), static_url_path="")
 
 # order shown on the listening page: local engines first, cloud references last
-LISTEN_ORDER = ["f5_he_norm", "kokoro_he_norm", "phonikud_shaul_norm", "phonikud_michael_norm",
-                "phonikud_default_norm", "mms_heb_norm", "mac_carmit", "chatterbox_mtl", "phonikud_michael",
+LISTEN_ORDER = ["voxcpm2_norm", "f5_he_norm", "kokoro_he_norm", "phonikud_shaul_norm", "phonikud_michael_norm",
+                "phonikud_default_norm", "omnivoice_norm", "mms_heb_norm", "mac_carmit", "chatterbox_mtl", "phonikud_michael",
                 "edge_hila", "edge_avri", "google_gtts"]
 
 
@@ -55,7 +55,7 @@ def catalog():
         m["n_texts"] = len(ws)
         engines.append(m)
     hg = json.loads((ROOT / "results/homographs.json").read_text())
-    hg_engines = [e for e in ["f5_he_norm", "kokoro_he_norm", "phonikud_shaul_norm", "phonikud_michael_norm"]
+    hg_engines = [e for e in ["voxcpm2_norm", "f5_he_norm", "kokoro_he_norm", "phonikud_shaul_norm", "phonikud_michael_norm"]
                   if (SAMPLES / e / "hg_01.wav").exists()]
     return dict(texts=texts, engines=engines, wer=wer, notes=notes.get("sample_notes", {}),
                 homographs=hg, hg_engines=hg_engines,

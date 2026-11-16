@@ -6,6 +6,10 @@ HF="https://huggingface.co"
 get() { mkdir -p "$(dirname "models/$2")"; [ -s "models/$2" ] || curl -fL --retry 3 -o "models/$2" "$HF/$1"; }
 
 get Phonikud/phonikud-onnx/resolve/main/phonikud-1.0.int8.onnx          phonikud-1.0.int8.onnx
+# VoxCPM2 (Apache-2.0, commercial use allowed)
+for f in config.json model.safetensors audiovae.pth tokenizer.json tokenizer_config.json special_tokens_map.json tokenization_voxcpm2.py; do
+  get openbmb/VoxCPM2/resolve/main/$f voxcpm2/$f
+done
 get thewh1teagle/kokoro-hebrew-nc/resolve/main/kokoro.onnx               kokoro_he/kokoro.onnx
 get thewh1teagle/kokoro-hebrew-nc/resolve/main/voices-hebrew.bin         kokoro_he/voices-hebrew.bin
 get thewh1teagle/kokoro-hebrew-nc/resolve/main/config.json               kokoro_he/config.json
